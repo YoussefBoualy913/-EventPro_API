@@ -83,8 +83,15 @@ public class EvenementService {
     }
 
     public EvenementResponse getEvenementById(UUID id) {
-        Evenement evenement = evenementRepository.findById(id).orElse(null);
-         return evenementMapper.toResponse(evenement) ;
+
+        Evenement evenement = evenementRepository.findById(id)
+                .orElseThrow(() ->
+                        new EvenementNotFoundException(
+                                "Événement introuvable avec l'id : " + id
+                        )
+                );
+
+        return evenementMapper.toResponse(evenement);
     }
 
     @Transactional
