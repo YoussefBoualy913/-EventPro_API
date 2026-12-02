@@ -8,7 +8,7 @@ pipeline {
 
     stages {
 
-        // 1. Récupération du code depuis GitHub
+        // Récupération du code depuis GitHub
         stage('Checkout') {
             steps {
                 checkout scm
@@ -34,7 +34,7 @@ pipeline {
             }
         }
 
-        // 4. Analyse de la qualité du code
+        // Analyse de la qualité du code
         stage('SonarQube Analysis') {
             steps {
                 withSonarQubeEnv('SonarQube-Local') {
