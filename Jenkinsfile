@@ -15,14 +15,14 @@ pipeline {
             }
         }
 
-        // 2. Compilation, tests et génération du rapport JaCoCo
+        // Compilation, tests et génération du rapport JaCoCo
         stage('Build and Test') {
             steps {
                 sh 'mvn clean verify'
             }
         }
 
-        // 3. Publication de la couverture de tests
+        // Publication de la couverture de tests
         stage('JaCoCo Coverage') {
             steps {
                 recordCoverage(
