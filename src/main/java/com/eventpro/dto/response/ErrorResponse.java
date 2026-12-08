@@ -1,4 +1,4 @@
-package com.eventpro.exception;
+package com.eventpro.dto.response;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;
