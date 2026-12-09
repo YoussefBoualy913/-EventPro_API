@@ -17,7 +17,6 @@ import java.util.List;
 @Setter
 @NoArgsConstructor
 @SuperBuilder
-@DiscriminatorValue("ORGANISATEUR")
 public class Organisateur extends Utilisateur {
     private String nomOrganisation;
 

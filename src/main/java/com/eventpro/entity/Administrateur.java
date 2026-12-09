@@ -12,7 +12,6 @@ import lombok.experimental.SuperBuilder;
 @Setter
 @NoArgsConstructor
 @SuperBuilder
-@DiscriminatorValue("ADMIN")
 public class Administrateur extends Utilisateur {
     public void gererUtilisateurs() {
     }

@@ -17,7 +17,6 @@ import java.util.List;
 @Setter
 @NoArgsConstructor
 @SuperBuilder
-@DiscriminatorValue("CLIENT")
 public class Client extends Utilisateur {
     private String telephone;
 

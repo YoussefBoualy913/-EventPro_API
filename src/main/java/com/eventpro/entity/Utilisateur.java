@@ -1,5 +1,6 @@
 package com.eventpro.entity;
 
+import com.eventpro.entity.enums.Role;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -15,21 +16,21 @@ import java.util.UUID;
 @NoArgsConstructor
 @AllArgsConstructor
 @SuperBuilder
-@Inheritance(strategy = InheritanceType.SINGLE_TABLE)
-@DiscriminatorColumn(name = "type_utilisateur")
+@Inheritance(strategy = InheritanceType.JOINED)
 public abstract class Utilisateur {
+
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
 
     private String nom;
 
-    @Column(unique = true)
+    @Column(unique = true, nullable = false)
     private String email;
 
-    public void seConnecter() {
-    }
+    private String password;
 
-    public void seDeconnecter() {
-    }
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private Role role;
 }

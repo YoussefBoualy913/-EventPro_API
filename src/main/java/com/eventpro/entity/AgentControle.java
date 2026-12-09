@@ -12,7 +12,6 @@ import lombok.experimental.SuperBuilder;
 @Setter
 @NoArgsConstructor
 @SuperBuilder
-@DiscriminatorValue("AGENT")
 public class AgentControle extends Utilisateur {
     public boolean verifierBillet(String code) {
         return false;

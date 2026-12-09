@@ -5,6 +5,7 @@ import com.eventpro.dto.response.ErrorResponse;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
@@ -44,6 +45,17 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ErrorResponse> handleClientNotFoundException(ClientNotFoundException e, HttpServletRequest request) {
 
         return build(HttpStatus.NOT_FOUND,e.getMessage(),request);
+    }
+    @ExceptionHandler(EmailAlreadyExistsException.class)
+    public ResponseEntity<ErrorResponse> handleEmailAlreadyExistsException(EmailAlreadyExistsException e, HttpServletRequest request) {
+
+        return build(HttpStatus.CONFLICT,e.getMessage(),request);
+    }
+
+    @ExceptionHandler(BadCredentialsException.class)
+    public ResponseEntity<ErrorResponse> handleBadCredentialsException(BadCredentialsException e, HttpServletRequest request) {
+
+        return build(HttpStatus.BAD_REQUEST,e.getMessage(),request);
     }
 
     @ExceptionHandler(OrganisateurNotFoundException.class)
