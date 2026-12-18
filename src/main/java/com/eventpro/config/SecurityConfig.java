@@ -43,6 +43,11 @@ public class SecurityConfig {
                 )
 
                 .authorizeHttpRequests(auth -> auth
+                        .requestMatchers("/api/auth/me")
+                        .authenticated()
+
+                        .requestMatchers("/api/auth/**")
+                        .permitAll()
 
                         .requestMatchers(
                                 HttpMethod.GET,
@@ -58,18 +63,13 @@ public class SecurityConfig {
                         ).hasAnyRole("ORGANISATEUR", "ADMIN")
 
                         .requestMatchers(HttpMethod.GET,"/api/reservations")
-                        .hasAnyRole("CLIENT", "ADMIN")
+                        .hasAnyRole("CLIENT", "ADMIN","ORGANISATEUR")
 
                         .requestMatchers(
                                 HttpMethod.POST,
                                 "/api/reservations"
                         ).hasRole("CLIENT")
 
-                        .requestMatchers("/api/auth/me")
-                        .authenticated()
-
-                        .requestMatchers("/api/auth/**")
-                        .permitAll()
 
                         .anyRequest()
                         .authenticated()
