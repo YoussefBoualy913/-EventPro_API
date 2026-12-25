@@ -1,5 +1,5 @@
 
-package com.eventpro.security;
+package com.eventpro.security.jwt;
 import com.eventpro.entity.Utilisateur;
 import com.eventpro.repository.UtilisateurRepository;
 import com.eventpro.service.JwtService;
